@@ -3,7 +3,11 @@ import { parsePDF, PdfError } from "../../lib/pdfParser";
 import { MAX_PDF_BYTES } from "../../lib/constants";
 
 // We read the raw PDF bytes ourselves, so turn off Next's automatic body parsing.
-export const config = { api: { bodyParser: false } };
+// Give Vercel up to 60 seconds so cold-start PDF parsing doesn't time out with a 504.
+export const config = {
+  api: { bodyParser: false },
+  maxDuration: 60,
+};
 
 async function readBody(req, limit) {
   const chunks = [];
