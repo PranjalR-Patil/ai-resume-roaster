@@ -1,0 +1,22 @@
+// Data model of the "roasts" table, kept here as readable documentation.
+//
+// The app stores data in Supabase (Postgres) through lib/db.js using @supabase/supabase-js.
+// The real table is created by supabase/schema.sql. Prisma itself is not used at runtime.
+
+model Roast {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")      // Google account id from NextAuth
+  userEmail   String?  @map("user_email")
+  fileName    String?  @map("file_name")
+  resumeText  String   @map("resume_text")
+  score       Int                           // 0-100
+  headline    String
+  roast       String
+  strengths   Json
+  weaknesses  Json
+  suggestions Json                          // always exactly 3 items
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("roasts")
+}
